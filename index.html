@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Інтерактивна сторінка на JS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        #box {
+            background-color: tomato;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        #target {
+            background-color: dodgerblue;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-top: 10px;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Завдання 2: Анімація елемента -->
+    <div class="section">
+        <h3>Анімація елемента</h3>
+        <div id="box" style="width: 50px; height: 50px;"></div>
+    </div>
+
+    <!-- Завдання 3: Інтерактивна гра -->
+    <div class="section">
+        <h3>Гра: Клікни по квадрату</h3>
+        <p>Очки: <span id="score">0</span></p>
+        <p>Залишилось часу: <span id="timer">10</span> сек</p>
+        <div id="target" style="width: 100px; height: 100px;">Клікни!</div>
+    </div>
+
+    <!-- Завдання 4: Контроль часу -->
+    <div class="section">
+        <h3>Контроль часу</h3>
+        <input type="number" id="secondsInput" placeholder="Введіть секунди">
+        <button id="startBtn">Запустити таймер</button>
+        <p id="message"></p>
+    </div>
+
+    <!-- JavaScript код -->
+    <script>
+        // --- Завдання 1: Таймер інтервалу (вивід у консоль) ---
+        let count = 0;
+        const intervalId = setInterval(() => {
+            count++;
+            console.log(`Повідомлення №${count}`);
+
+            if (count === 5) {
+                clearInterval(intervalId);
+                console.log("Інтервал зупинено.");
+            }
+        }, 1000);
+
+
+        // --- Завдання 2: Анімація елементів ---
+        const box = document.getElementById('box');
+        let currentSize = 50;
+
+        const animationInterval = setInterval(() => {
+            currentSize += 5;
+            box.style.width = currentSize + 'px';
+            box.style.height = currentSize + 'px';
+
+            if (currentSize >= 120) {
+                clearInterval(animationInterval);
+            }
+        }, 300);
+
+
+        // --- Завдання 3: Інтерактивна гра ---
+        let score = 0;
+        let timeLeft = 10;
+
+        const scoreDisplay = document.getElementById('score');
+        const timerDisplay = document.getElementById('timer');
+        const target = document.getElementById('target');
+
+        target.addEventListener('click', () => {
+            if (timeLeft > 0) {
+                score++;
+                scoreDisplay.textContent = score;
+            }
+        });
+
+        const gameInterval = setInterval(() => {
+            timeLeft--;
+            timerDisplay.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(gameInterval);
+                target.style.pointerEvents = 'none';
+                target.style.backgroundColor = '#888';
+                alert(`Гра закінчена! Ваші очки: ${score}`);
+            }
+        }, 1000);
+
+
+        // --- Завдання 4: Контроль часу ---
+        const input = document.getElementById('secondsInput');
+        const button = document.getElementById('startBtn');
+        const message = document.getElementById('message');
+
+        button.addEventListener('click', () => {
+            const seconds = parseInt(input.value);
+
+            if (isNaN(seconds) || seconds <= 0) {
+                message.textContent = "Будь ласка, введіть коректне число секунд!";
+                return;
+            }
+
+            message.textContent = `Таймер встановлено на ${seconds} сек...`;
+
+            setTimeout(() => {
+                message.textContent = "Час вийшов! Повідомлення активовано.";
+            }, seconds * 1000);
+        });
+    </script>
+</body>
+</html> 
